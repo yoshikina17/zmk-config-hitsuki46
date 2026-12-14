@@ -168,3 +168,27 @@
 &uicr {
     nfct-pins-as-gpios;
 };
+
+// No-SoftDevice flash layout (same as ZMK's nrf52840-nosd snippet).
+// These XIAOs have no SoftDevice (wiped by a previous RMK flash), so the
+// Adafruit bootloader starts the app at 0x1000 instead of 0x27000.
+// This layout also works on boards that still have a SoftDevice.
+/delete-node/ &sd_partition;
+/delete-node/ &code_partition;
+/delete-node/ &storage_partition;
+
+&flash0 {
+    partitions {
+        sd_partition: partition@0 {
+            reg = <0x0 DT_SIZE_K(4)>;
+        };
+
+        code_partition: partition@1000 {
+            reg = <DT_SIZE_K(4) DT_SIZE_K(844)>;
+        };
+
+        storage_partition: partition@d4000 {
+            reg = <DT_SIZE_K(848) DT_SIZE_K(128)>;
+        };
+    };
+};
