@@ -192,3 +192,10 @@
         };
     };
 };
+
+// Zephyr 4.1: disable the board's default USB CDC ACM serial port (console).
+// Otherwise the left half shows up as a "hitsuki46_L" serial port, and the
+// right half exposes an extra port next to the Studio one. (Same as dya2.)
+&board_cdc_acm_uart {
+    status = "disabled";
+};
