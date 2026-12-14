@@ -4,6 +4,10 @@
 #include <input/processors.dtsi>
 #include <dt-bindings/zmk/pointing.h>
 
+// DYA Studio: behaviors editable at runtime (central only)
+#include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime_tapdance.dtsi>
+
 //=============================================================================
 // Trackball Mode Configuration
 // 0 = CURSOR mode (mouse cursor movement)
