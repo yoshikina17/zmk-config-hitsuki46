@@ -1,0 +1,178 @@
+# Hitsuki46 RMK firmware (Vial)
+# Ported from https://github.com/yoshikina17/zmk-config-hitsuki46
+# Docs: https://rmk.rs/docs/configuration/
+[keyboard]
+name = "Hitsuki46"
+product_name = "Hitsuki46"
+vendor_id = 0x4c4b
+product_id = 0x4834
+manufacturer = "gohanda"
+board = "XIAO BLE"
+
+[layout]
+rows = 4
+cols = 12
+# 左手 = col 0-5 (peripheral), 右手 = col 6-11 (central)
+map = """
+(0,0) (0,1) (0,2) (0,3) (0,4) (0,5)    (0,6) (0,7) (0,8) (0,9) (0,10) (0,11)
+(1,0) (1,1) (1,2) (1,3) (1,4) (1,5)    (1,6) (1,7) (1,8) (1,9) (1,10) (1,11)
+(2,0) (2,1) (2,2) (2,3) (2,4) (2,5)    (2,6) (2,7) (2,8) (2,9) (2,10) (2,11)
+      (3,1) (3,2) (3,3) (3,4) (3,5)    (3,6) (3,7) (3,8) (3,9) (3,10)
+"""
+
+[keymap]
+layers = 7
+
+# 0: default
+[[keymap.layer]]
+name = "default"
+keys = """
+Escape          Q     W     E                R               T                   Y                   U              I                      O          P             Backspace
+MT(Tab, LCtrl)  A     S     D                F               G                   H                   J              K                      L          LT(5, Minus)  Equal
+LShift          Z     X     C                V               B                   N                   M              Comma                  Dot        Slash         RShift
+                LGui  LAlt  LT(6, Delete)    LT(3, Space)    LT(2, Language2)    LT(3, Language1)    LT(2, Enter)   MT(Backspace, RShift)  Semicolon  LT(6, Quote)
+"""
+
+# 1: MOUSE (トラックボールを動かすと自動で有効)
+[[keymap.layer]]
+name = "mouse"
+keys = """
+_  _  _  _  _  _    _                _                 _          _          _             _
+_  _  _  _  _  _    _                MouseBtn1         MouseBtn3  MouseBtn2  LT(5, Minus)  _
+_  _  _  _  _  _    WM(Left, LAlt)   WM(Right, LAlt)   _          _          _             _
+   _  _  _  _  _    _                _                 _          _          _
+"""
+
+# 2: FUNCTION
+[[keymap.layer]]
+name = "function"
+keys = """
+_  SHIFTED(Kc1)  SHIFTED(Kc2)  SHIFTED(Kc3)  SHIFTED(Kc4)  SHIFTED(Kc5)    SHIFTED(Kc6)  SHIFTED(Kc7)  SHIFTED(Kc8)  SHIFTED(Kc9)  SHIFTED(Kc0)  _
+_  F1            F2            F3            F4            F5              _             Up            _             _             _             _
+_  F6            F7            F8            F9            F10             Left          Down          Right         _             _             _
+   F11           F12           _             _             _               _             _             _             _             _
+"""
+
+# 3: NUM
+[[keymap.layer]]
+name = "num"
+keys = """
+_  Kc1          Kc2           Kc3                   Kc4                    Kc5                 Kc6  Kc7  Kc8  Kc9  Kc0             _
+_  _            _             _                     _                      Backslash           _    Kc4  Kc5  Kc6  Minus           Slash
+_  LeftBracket  RightBracket  SHIFTED(LeftBracket)  SHIFTED(RightBracket)  SHIFTED(Backslash)  _    Kc1  Kc2  Kc3  SHIFTED(Equal)  SHIFTED(Kc8)
+   _            _             _                     _                      _                   _    Kc0  _    _    Dot
+"""
+
+# 4: ARROW
+[[keymap.layer]]
+name = "arrow"
+keys = """
+_  _  _     Up    _      _    _  _  _  _  _  _
+_  _  Left  Down  Right  _    _  _  _  _  _  _
+_  _  _     _     _      _    _  _  _  _  _  _
+   _  _     _     _      _    _  _  _  _  _
+"""
+
+# 5: SCROLL (ZMK版ではスクロール切替用。RMKではTOMLだけでは未対応なので空き)
+[[keymap.layer]]
+name = "scroll"
+keys = """
+_  _  _  _  _  _    _  _  _  _  _  _
+_  _  _  _  _  _    _  _  _  _  _  _
+_  _  _  _  _  _    _  _  _  _  _  _
+   _  _  _  _  _    _  _  _  _  _
+"""
+
+# 6: Bluetooth
+# User0-2: BLEプロファイル0-2 (5秒長押しで新しいPCとペアリング)
+# User3/4: 次/前のプロファイル  User5: 現在のプロファイルのペアリング解除
+# User7: 左右のペアリング解除 (5秒長押し)
+[[keymap.layer]]
+name = "bluetooth"
+keys = """
+_  _    _    _    _  _    User0       User1  User2  User3  User4  _
+_  _    _    _    _  _    _           _      _      _      _      _
+_  Kc1  Kc2  Kc3  _  _    Bootloader  _      _      _      _      User5
+   _    _    _    _  _    _           _      _      _      User7
+"""
+
+[behavior.morse]
+hold_timeout = "200ms"
+
+[behavior.combo]
+timeout = "50ms"
+combos = [
+  # P + BS → 無変換 (ZMK: レイヤー0に戻って無変換)
+  { actions = ["P", "Backspace"], output = "International5" },
+  # BS + Ctrl/Tab → Tab
+  { actions = ["Backspace", "MT(Tab, LCtrl)"], output = "Tab" },
+  # Ctrl/Tab + A → Shift+Tab
+  { actions = ["MT(Tab, LCtrl)", "A"], output = "WM(Tab, LShift)" },
+  # K + L → "
+  { actions = ["K", "L"], output = "SHIFTED(Quote)" },
+  # LShift + Z → =
+  { actions = ["LShift", "Z"], output = "Equal" },
+]
+
+# トラックボールを動かすとMOUSEレイヤー(1)を700ms有効化
+[[behavior.auto_mouse_layer]]
+target_layer = 1
+timeout = "700ms"
+
+[storage]
+
+[ble]
+enabled = true
+
+[split]
+connection = "ble"
+
+# 右手 = central (PCに接続する側)
+[split.central]
+rows = 4
+cols = 6
+row_offset = 0
+col_offset = 6
+
+[split.central.matrix]
+matrix_type = "normal"
+# col2row。ZMKの row-gpios = D1,D2,D3,D6 / col-gpios = D10,D9,D8,D7,P0.10,P0.31
+row_pins = ["P0_03", "P0_28", "P0_29", "P1_11"]
+col_pins = ["P1_15", "P1_14", "P1_13", "P1_12", "P0_10", "P0_31"]
+
+[[split.central.input_device.pmw3610]]
+name = "trackball_right"
+id = 0
+spi.instance = "bitbang0"
+spi.sck = "P0_05"
+spi.mosi = "P0_04"
+spi.miso = "P0_04"
+spi.cs = "P0_09"
+motion = "P1_01"
+cpi = 800
+invert_y = true
+force_awake = true
+
+# 左手 = peripheral
+[[split.peripheral]]
+rows = 4
+cols = 6
+row_offset = 0
+col_offset = 0
+
+[split.peripheral.matrix]
+matrix_type = "normal"
+row_pins = ["P0_03", "P0_28", "P0_29", "P1_11"]
+col_pins = ["P1_15", "P1_14", "P1_13", "P1_12", "P0_10", "P0_31"]
+
+[[split.peripheral.input_device.pmw3610]]
+name = "trackball_left"
+id = 1
+spi.instance = "bitbang0"
+spi.sck = "P0_05"
+spi.mosi = "P0_04"
+spi.miso = "P0_04"
+spi.cs = "P0_09"
+motion = "P1_01"
+cpi = 800
+invert_x = true
