@@ -70,7 +70,7 @@
 
         // Optional: Enable scroll on layer 5
         scroller {
-            layers = <5>;
+            layers = <5 12>; // 12 = ZK_SEMI (ZMK mode)
             input-processors =
                 <&xy_clipper>,
                 <&zip_xy_to_scroll_mapper>,
@@ -98,7 +98,7 @@
 
     // Enable scroll on layer 5
     scroller {
-        layers = <5>;
+        layers = <5 12>; // 12 = ZK_SEMI (ZMK mode)
         input-processors =
             <&xy_clipper>,
             <&zip_xy_to_scroll_mapper>,
