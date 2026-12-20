@@ -69,6 +69,27 @@
             bindings = <&kp UP_ARROW &kp UP_ARROW &kp UP_ARROW &kp UP &kp UP>;
             label = "UP_5";
         };
+
+        down5: down_5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp DOWN &kp DOWN &kp DOWN &kp DOWN &kp DOWN>;
+            label = "DOWN_5";
+        };
+
+        right5: right_5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp RIGHT &kp RIGHT &kp RIGHT &kp RIGHT &kp RIGHT>;
+            label = "RIGHT_5";
+        };
+
+        left5: left_5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LEFT &kp LEFT &kp LEFT &kp LEFT &kp LEFT>;
+            label = "LEFT_5";
+        };
     };
 
     behaviors {
