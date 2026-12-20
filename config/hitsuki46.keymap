@@ -315,7 +315,7 @@
         kana_pressed {
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LEFT_BRACKET
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &cmd_key_to INT_HENKAN 0  &cmd_key_to INT_MUHENKAN 0  &trans  &kp SEMICOLON  &kp SINGLE_QUOTE
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &cmd_key_to LANGUAGE_1 0  &cmd_key_to LANGUAGE_2 0  &trans  &kp SEMICOLON  &kp SINGLE_QUOTE
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp SLASH  &trans
         &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
