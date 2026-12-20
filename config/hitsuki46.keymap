@@ -56,6 +56,76 @@
     };
 
     macros {
+        select_up5: select_up5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(UP) &kp LS(UP) &kp LS(UP) &kp LS(UP) &kp LS(UP)>;
+            label = "SELECT_UP5";
+        };
+
+        select_down5: select_down5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(DOWN) &kp LS(DOWN) &kp LS(DOWN) &kp LS(DOWN) &kp LS(DOWN)>;
+            label = "SELECT_DOWN5";
+        };
+
+        select_left5: select_left5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(LEFT) &kp LS(LEFT) &kp LS(LEFT) &kp LS(LEFT) &kp LS(LEFT)>;
+            label = "SELECT_LEFT5";
+        };
+
+        select_right5: select_right5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(RIGHT) &kp LS(RIGHT) &kp LS(RIGHT) &kp LS(RIGHT) &kp LS(RIGHT)>;
+            label = "SELECT_RIGHT5";
+        };
+
+        cmd_key_to: cmd_key_to {
+            compatible = "zmk,behavior-macro-two-param";
+            #binding-cells = <2>;
+            bindings = <&macro_param_1to1 &kp MACRO_PLACEHOLDER &macro_param_2to1 &to MACRO_PLACEHOLDER>;
+            label = "CMD_KEY_TO";
+        };
+
+        heading1: heading1 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(N3) &kp LS(N3) &kp N1 &kp ENTER>;
+            label = "HEADING1";
+        };
+
+        heading2: heading2 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(N3) &kp LS(N3) &kp N2 &kp ENTER>;
+            label = "HEADING2";
+        };
+
+        heading3: heading3 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(N3) &kp LS(N3) &kp N3 &kp ENTER>;
+            label = "HEADING3";
+        };
+
+        heading4: heading4 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(N3) &kp LS(N3) &kp N4 &kp ENTER>;
+            label = "HEADING4";
+        };
+
+        heading5: heading5 {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(N3) &kp LS(N3) &kp N5 &kp ENTER>;
+            label = "HEADING5";
+        };
+
         to_layer_0: to_layer_0 {
             compatible = "zmk,behavior-macro-one-param";
             #binding-cells = <1>;
@@ -121,7 +191,7 @@
 &kp ESCAPE      &kp Q         &kp W         &kp E  &kp R        &kp T                 &kp Y                 &kp U       &kp I      &kp O          &kp P               &kp BACKSPACE
 &mt LCTRL TAB   &kp A         &kp S         &kp D  &kp F        &kp G                 &kp H                 &kp J       &kp K      &kp L          &lt 5 MINUS         &kp EQUAL
 &kp LEFT_SHIFT  &kp Z         &kp X         &kp C  &kp V        &kp B                 &kp N                 &kp M       &kp COMMA  &kp PERIOD     &kp SLASH           &kp RSHFT
-                &kp LEFT_WIN  &kp LEFT_ALT  &none  &lt 3 SPACE  &mt LEFT_SHIFT SPACE  &mt LEFT_SHIFT SPACE  &mo_to 7 2  &none      &kp SEMICOLON  &lt 6 SINGLE_QUOTE
+                &kp LEFT_WIN  &kp LEFT_ALT  &none  &lt 3 SPACE  &mt LEFT_SHIFT SPACE  &mt LEFT_SHIFT SPACE  &mo_to 14 2  &none      &kp SEMICOLON  &lt 6 SINGLE_QUOTE
             >;
         };
 
@@ -136,10 +206,10 @@
 
         cmd_win {
             bindings = <
-&kp  &kp     &kp       &kp        &kp      &kp  &kp  &kp       &up5    &down5    &kp      &kp
-&kp  &left5  &kp LEFT  &kp RIGHT  &right5  &kp  &kp  &kp HOME  &kp UP  &kp DOWN  &kp END  &kp
-&kp  &kp     &kp       &kp        &kp      &kp  &kp  &kp       &kp     &kp       &kp      &kp
-     &kp     &kp       &kp        &kp      &kp  &kp  &kp       &kp     &kp       &kp
+&to 0  &to 7  &none  &none  &none  &none  &none  &kp PG_UP  &up5  &down5  &kp PG_DN  &none
+&none  &left5  &kp LEFT  &kp RIGHT  &right5  &to 8  &to 10  &kp HOME  &kp UP  &kp DOWN  &kp END  &none
+&none  &kp DELETE  &kp BACKSPACE  &kp LC(C)  &kp LC(V)  &none  &none  &none  &none  &none  &none  &none
+        &none  &none  &none  &none  &none  &none  &mo_to 14 2  &none  &none  &none
             >;
         };
 
@@ -176,6 +246,69 @@
 &trans  &trans        &trans        &trans        &trans  &trans  &trans        &trans        &trans        &trans        &trans          &trans
 &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans  &bootloader   &trans        &trans        &trans        &trans          &bt BT_CLR
         &trans        &trans        &trans        &trans  &trans  &trans        &trans        &trans        &trans        &bt BT_CLR_ALL
+            >;
+        };
+
+        cmd_win_word {
+            bindings = <
+&to 0  &to 2  &none  &none  &none  &none  &none  &kp PG_UP  &up5  &down5  &kp PG_DN  &none
+&none  &kp LC(LEFT)  &kp LEFT  &kp RIGHT  &kp LC(RIGHT)  &to 9  &to 10  &kp HOME  &kp UP  &kp DOWN  &kp END  &none
+&none  &kp DELETE  &kp BACKSPACE  &kp LC(C)  &kp LC(V)  &none  &none  &none  &none  &none  &none  &none
+        &none  &none  &none  &none  &none  &none  &mo_to 14 2  &none  &none  &none
+            >;
+        };
+
+        cmd_win_select {
+            bindings = <
+&to 0  &to 9  &none  &none  &none  &none  &none  &kp LS(PG_UP)  &select_up5  &select_down5  &kp LS(PG_DN)  &none
+&none  &select_left5  &kp LS(LEFT)  &kp LS(RIGHT)  &select_right5  &to 2  &none  &kp LS(HOME)  &kp LS(UP)  &kp LS(DOWN)  &kp LS(END)  &none
+&none  &kp DELETE  &cmd_key_to BACKSPACE 2  &cmd_key_to LC(C) 2  &cmd_key_to LC(V) 2  &none  &none  &none  &none  &none  &none  &none
+        &none  &none  &none  &none  &none  &none  &mo_to 14 2  &none  &none  &none
+            >;
+        };
+
+        cmd_win_word_select {
+            bindings = <
+&to 0  &to 8  &none  &none  &none  &none  &none  &kp LS(PG_UP)  &select_up5  &select_down5  &kp LS(PG_DN)  &none
+&none  &kp LS(LC(LEFT))  &kp LS(LEFT)  &kp LS(RIGHT)  &kp LS(LC(RIGHT))  &to 7  &none  &kp LS(HOME)  &kp LS(UP)  &kp LS(DOWN)  &kp LS(END)  &none
+&none  &kp DELETE  &cmd_key_to BACKSPACE 7  &cmd_key_to LC(C) 7  &cmd_key_to LC(V) 7  &none  &none  &none  &none  &none  &none  &none
+        &none  &none  &none  &none  &none  &none  &mo_to 14 2  &none  &none  &none
+            >;
+        };
+
+        cmd_win_h {
+            bindings = <
+&to 2  &none  &cmd_key_to LC(W) 2  &none  &to 13  &none  &none  &none  &none  &none  &none  &none
+&none  &to 11  &cmd_key_to LG(PSCRN) 2  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &to 2  &none
+        &none  &none  &none  &none  &none  &none  &mo_to 14 2  &none  &none  &none
+            >;
+        };
+
+        cmd_win_ha {
+            bindings = <
+&to 2  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &to 12  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &to 2  &none
+        &none  &none  &none  &none  &none  &none  &mo_to 14 2  &none  &none  &none
+            >;
+        };
+
+        cmd_win_haa_symbols {
+            bindings = <
+&to 2  &kp LS(N1)  &kp LS(N2)  &kp LS(N3)  &kp LS(N4)  &kp LS(N5)  &kp EQUAL  &kp LS(SEMICOLON)  &kp MINUS  &kp LS(SINGLE_QUOTE)  &kp SLASH  &none
+&none  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &kp RIGHT_BRACKET  &kp BACKSLASH  &to 2  &none
+        &none  &none  &none  &none  &none  &none  &mo_to 14 2  &none  &none  &none
+            >;
+        };
+
+        cmd_win_hr_heading {
+            bindings = <
+&to 2  &heading1  &heading2  &heading3  &heading4  &heading5  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &none
+&none  &none  &none  &none  &none  &none  &none  &none  &none  &none  &to 2  &none
+        &none  &none  &none  &none  &none  &none  &mo_to 14 2  &none  &none  &none
             >;
         };
 
