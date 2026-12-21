@@ -66,11 +66,11 @@
         // but cursor needs correct direction
         input-processors =
             <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,
-            <&zip_temp_layer 1 700>;
+            <&zip_temp_layer 16 700>;
 
-        // Optional: Enable scroll on layer 5
+        // Optional: Enable scroll on layer 4
         scroller {
-            layers = <5>;
+            layers = <4>;
             input-processors =
                 <&xy_clipper>,
                 <&zip_xy_to_scroll_mapper>,
@@ -94,11 +94,11 @@
         <&zip_scroll_scaler 2 5>;
 #else
     // CURSOR MODE: Normal cursor with auto mouse layer
-    input-processors = <&zip_temp_layer 1 700>;
+    input-processors = <&zip_temp_layer 16 700>;
 
-    // Enable scroll on layer 5
+    // Enable scroll on layer 4
     scroller {
-        layers = <5>;
+        layers = <4>;
         input-processors =
             <&xy_clipper>,
             <&zip_xy_to_scroll_mapper>,
