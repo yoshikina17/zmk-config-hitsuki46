@@ -188,10 +188,10 @@
 
         win {
             bindings = <
-&kp ESCAPE  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp MINUS
-&mt LCTRL TAB  &kp A  &mt LCTRL S  &mt LALT D  &mt LGUI F  &kp G  &kp H  &mt RGUI J  &mt RALT K  &mt RCTRL L  &lt 15 BACKSPACE  &kp ENTER
-&kp LEFT_SHIFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp PERIOD  &kp ESCAPE  &kp RSHFT
-        &kp LEFT_WIN  &kp LEFT_ALT  &none  &lt 3 SPACE  &mt LEFT_SHIFT SPACE  &mt LEFT_SHIFT SPACE  &mo_to 14 2  &none  &kp SEMICOLON  &lt 6 SINGLE_QUOTE
+&kp ESCAPE      &kp Q         &kp W        &kp E       &kp R             &kp T                 &kp Y                 &kp U        &kp I       &kp O        &kp P               &kp MINUS
+&mt LCTRL TAB   &kp A         &mt LCTRL S  &mt LALT D  &mt LGUI F        &kp G                 &kp H                 &mt RGUI J   &mt RALT K  &mt RCTRL L  &lt 15 BACKSPACE    &kp ENTER
+&kp LEFT_SHIFT  &kp Z         &kp X        &kp C       &kp V             &kp B                 &kp N                 &kp M        &kp COMMA   &kp PERIOD   &kp ESCAPE          &kp RSHFT
+                &kp LEFT_WIN  &none        &none       &lt 3 LANGUAGE_2  &mt LEFT_SHIFT SPACE  &mt LEFT_SHIFT SPACE  &mo_to 14 2  &none       &none        &lt 6 SINGLE_QUOTE
             >;
         };
 
@@ -215,10 +215,10 @@
 
         eisuu_pressed {
             bindings = <
-&trans  &kp LS(N1)  &kp LS(N2)  &kp LS(N3)  &kp LS(N4)  &kp LS(N5)  &kp EQUAL  &kp LS(SEMICOLON)  &kp MINUS  &kp LS(SINGLE_QUOTE)  &kp SLASH  &trans
-&trans  &kp N1  &kp N2  &kp N3  &kp N4  &kp N5  &kp N6  &kp N7  &kp N8  &kp N9  &kp N0  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp RIGHT_BRACKET  &kp BACKSLASH  &trans  &trans
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LS(N1)  &kp LS(N2)  &kp LS(N3)  &kp LS(N4)  &kp LS(N5)  &kp EQUAL  &kp LS(SEMICOLON)  &kp MINUS          &kp LS(SINGLE_QUOTE)  &kp SLASH  &trans
+&trans  &kp N1      &kp N2      &kp N3      &kp N4      &kp N5      &kp N6     &kp N7             &kp N8             &kp N9                &kp N0     &trans
+&trans  &trans      &trans      &trans      &trans      &trans      &trans     &trans             &kp RIGHT_BRACKET  &kp BACKSLASH         &trans     &trans
+        &trans      &trans      &trans      &trans      &trans      &trans     &trans             &trans             &trans                &trans
             >;
         };
 
@@ -314,19 +314,19 @@
 
         kana_pressed {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp LEFT_BRACKET
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans                    &trans                    &trans  &trans         &kp LEFT_BRACKET
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &cmd_key_to LANGUAGE_1 0  &cmd_key_to LANGUAGE_2 0  &trans  &kp SEMICOLON  &kp SINGLE_QUOTE
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp SLASH  &trans
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans                    &trans                    &trans  &kp SLASH      &trans
+        &trans  &trans  &trans  &trans  &trans  &trans  &trans                    &trans                    &trans  &trans
             >;
         };
 
         semicolon {
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans   &trans     &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp TAB  &kp ENTER  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-        &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans   &trans     &trans  &trans  &trans
+        &trans  &trans  &trans  &trans  &trans  &trans  &trans   &trans     &trans  &trans
             >;
         };
     };
