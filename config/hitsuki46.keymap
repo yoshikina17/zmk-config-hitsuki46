@@ -22,43 +22,43 @@
         tab {
             bindings = <&kp TAB>;
             key-positions = <11 12>;
-            layers = <0 1 2 3 4 6 7 8 9 10 11 12 13 14>;
+            layers = <0 1 2 3 4 5 6 7 8 9 10 11 12 13>;
         };
 
         shift_tab {
             bindings = <&kp LS(TAB)>;
             key-positions = <12 13>;
-            layers = <0 1 2 3 4 6 7 8 9 10 11 12 13 14>;
+            layers = <0 1 2 3 4 5 6 7 8 9 10 11 12 13>;
         };
 
         muhennkann {
             bindings = <&to_layer_0 INT_MUHENKAN>;
             key-positions = <11 10>;
-            layers = <0 1 2 3 4 6 7 8 9 10 11 12 13 14>;
+            layers = <0 1 2 3 4 5 6 7 8 9 10 11 12 13>;
         };
 
         double_quotation {
             bindings = <&kp DOUBLE_QUOTES>;
             key-positions = <20 21>;
-            layers = <0 1 2 3 4 6 7 8 9 10 11 12 13 14>;
+            layers = <0 1 2 3 4 5 6 7 8 9 10 11 12 13>;
         };
 
         eq {
             bindings = <&kp EQUAL>;
             key-positions = <24 25>;
-            layers = <0 1 2 3 4 6 7 8 9 10 11 12 13 14>;
+            layers = <0 1 2 3 4 5 6 7 8 9 10 11 12 13>;
         };
 
         kana {
             bindings = <&kp LANGUAGE_1>;
             key-positions = <42 19>;
-            layers = <0 1 2 3 4 6 7 8 9 10 11 12 13 14>;
+            layers = <0 1 2 3 4 5 6 7 8 9 10 11 12 13>;
         };
 
         eisuu {
             bindings = <&kp LANGUAGE_2>;
             key-positions = <42 20>;
-            layers = <0 1 2 3 4 6 7 8 9 10 11 12 13 14>;
+            layers = <0 1 2 3 4 5 6 7 8 9 10 11 12 13>;
         };
     };
 
@@ -195,19 +195,19 @@
 
         win {
             bindings = <
-&kp ESCAPE      &kp Q         &kp W        &kp E       &kp R             &kp T                 &kp Y                 &kp U        &kp I       &kp O        &kp P               &kp MINUS
-&mt LCTRL TAB   &kp A         &mt LCTRL S  &mt LALT D  &mt LGUI F        &kp G                 &kp H                 &mt RGUI J   &mt RALT K  &mt RCTRL L  &lt 14 BACKSPACE    &kp ENTER
-&kp LEFT_SHIFT  &kp Z         &kp X        &kp C       &kp V             &kp B                 &kp N                 &kp M        &kp COMMA   &kp PERIOD   &kp ESCAPE          &kp RSHFT
-                &kp LEFT_WIN  &none        &none       &lt 2 LANGUAGE_2  &mt LEFT_SHIFT SPACE  &mt LEFT_SHIFT SPACE  &mo_to 13 1  &none       &none        &lt 17 SINGLE_QUOTE
+&kp ESCAPE      &kp Q         &kp W        &kp E       &kp R             &kp T                 &kp Y                 &kp U        &kp I       &kp O        &kp P                &kp MINUS
+&mt LCTRL TAB   &kp A         &mt LCTRL S  &mt LALT D  &mt LGUI F        &kp G                 &kp H                 &mt RGUI J   &mt RALT K  &mt RCTRL L  &lt 13 BACKSPACE     &kp ENTER
+&kp LEFT_SHIFT  &kp Z         &kp X        &kp C       &kp V             &kp B                 &kp N                 &kp M        &kp COMMA   &kp PERIOD   &kp ESCAPE           &kp RSHFT
+                &kp LEFT_WIN  &none        &none       &lt 2 LANGUAGE_2  &mt LEFT_SHIFT SPACE  &mt LEFT_SHIFT SPACE  &mo_to 12 1  &none       &none        &lt 17 SINGLE_QUOTE
             >;
         };
 
         cmd_win {
             bindings = <
-&to 0  &to 6       &none          &none      &none      &none  &none  &kp PG_UP    &up5    &down5    &kp PG_DN  &none
-&none  &left5      &kp LEFT       &kp RIGHT  &right5    &to 7  &to 9  &kp HOME     &kp UP  &kp DOWN  &kp END    &none
+&to 0  &to 5       &none          &none      &none      &none  &none  &kp PG_UP    &up5    &down5    &kp PG_DN  &none
+&none  &left5      &kp LEFT       &kp RIGHT  &right5    &to 6  &to 8  &kp HOME     &kp UP  &kp DOWN  &kp END    &none
 &none  &kp DELETE  &kp BACKSPACE  &kp LC(C)  &kp LC(V)  &none  &none  &none        &none   &none     &kp LEFT   &kp RIGHT
-       &none       &none          &none      &none      &none  &none  &mo_to 13 1  &none   &none     &none
+       &none       &none          &none      &none      &none  &none  &mo_to 12 1  &none   &none     &none
             >;
         };
 
@@ -238,57 +238,48 @@
             >;
         };
 
-        pc_win {
-            bindings = <
-&kp ESCAPE  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp LEFT_BRACKET
-&kp TAB  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMICOLON  &kp SINGLE_QUOTE
-&kp LEFT_SHIFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp PERIOD  &kp SLASH  &kp RSHFT
-        &kp LGUI  &kp LALT  &kp LCTRL  &kp INT_MUHENKAN  &kp SPACE  &kp SPACE  &kp INT_HENKAN  &kp BACKSPACE  &kp ENTER  &lt 17 MINUS
-            >;
-        };
-
         cmd_win_word {
             bindings = <
 &to 0  &to 1         &none          &none      &none          &none  &none  &kp PG_UP    &up5    &down5    &kp PG_DN  &none
-&none  &kp LC(LEFT)  &kp LEFT       &kp RIGHT  &kp LC(RIGHT)  &to 8  &to 9  &kp HOME     &kp UP  &kp DOWN  &kp END    &none
+&none  &kp LC(LEFT)  &kp LEFT       &kp RIGHT  &kp LC(RIGHT)  &to 7  &to 8  &kp HOME     &kp UP  &kp DOWN  &kp END    &none
 &none  &kp DELETE    &kp BACKSPACE  &kp LC(C)  &kp LC(V)      &none  &none  &none        &none   &none     &none      &none
-       &none         &none          &none      &none          &none  &none  &mo_to 13 1  &none   &none     &none
+       &none         &none          &none      &none          &none  &none  &mo_to 12 1  &none   &none     &none
             >;
         };
 
         cmd_win_select {
             bindings = <
-&to 0  &to 8          &none                    &none                &none                &none  &none  &kp LS(PG_UP)  &select_up5  &select_down5  &kp LS(PG_DN)  &none
+&to 0  &to 7          &none                    &none                &none                &none  &none  &kp LS(PG_UP)  &select_up5  &select_down5  &kp LS(PG_DN)  &none
 &none  &select_left5  &kp LS(LEFT)             &kp LS(RIGHT)        &select_right5       &to 1  &none  &kp LS(HOME)   &kp LS(UP)   &kp LS(DOWN)   &kp LS(END)    &none
 &none  &kp DELETE     &cmd_key_to BACKSPACE 1  &cmd_key_to LC(C) 1  &cmd_key_to LC(V) 1  &none  &none  &none          &none        &none          &none          &none
-       &none          &none                    &none                &none                &none  &none  &mo_to 13 1    &none        &none          &none
+       &none          &none                    &none                &none                &none  &none  &mo_to 12 1    &none        &none          &none
             >;
         };
 
         cmd_win_word_select {
             bindings = <
-&to 0  &to 7             &none                    &none                &none                &none  &none  &kp LS(PG_UP)  &select_up5  &select_down5  &kp LS(PG_DN)  &none
-&none  &kp LS(LC(LEFT))  &kp LS(LEFT)             &kp LS(RIGHT)        &kp LS(LC(RIGHT))    &to 6  &none  &kp LS(HOME)   &kp LS(UP)   &kp LS(DOWN)   &kp LS(END)    &none
-&none  &kp DELETE        &cmd_key_to BACKSPACE 6  &cmd_key_to LC(C) 6  &cmd_key_to LC(V) 6  &none  &none  &none          &none        &none          &none          &none
-       &none             &none                    &none                &none                &none  &none  &mo_to 13 1    &none        &none          &none
+&to 0  &to 6             &none                    &none                &none                &none  &none  &kp LS(PG_UP)  &select_up5  &select_down5  &kp LS(PG_DN)  &none
+&none  &kp LS(LC(LEFT))  &kp LS(LEFT)             &kp LS(RIGHT)        &kp LS(LC(RIGHT))    &to 5  &none  &kp LS(HOME)   &kp LS(UP)   &kp LS(DOWN)   &kp LS(END)    &none
+&none  &kp DELETE        &cmd_key_to BACKSPACE 5  &cmd_key_to LC(C) 5  &cmd_key_to LC(V) 5  &none  &none  &none          &none        &none          &none          &none
+       &none             &none                    &none                &none                &none  &none  &mo_to 12 1    &none        &none          &none
             >;
         };
 
         cmd_win_h {
             bindings = <
-&to 1  &none   &cmd_key_to LC(W) 1      &none  &to 12  &none  &none  &none        &none  &none  &none  &none
-&none  &to 10  &cmd_key_to LG(PSCRN) 1  &none  &none   &none  &none  &none        &none  &none  &none  &none
-&none  &none   &none                    &none  &none   &none  &none  &none        &none  &none  &to 1  &none
-       &none   &none                    &none  &none   &none  &none  &mo_to 13 1  &none  &none  &none
+&to 1  &none  &cmd_key_to LC(W) 1      &none  &to 11  &none  &none  &none        &none  &none  &none  &none
+&none  &to 9  &cmd_key_to LG(PSCRN) 1  &none  &none   &none  &none  &none        &none  &none  &none  &none
+&none  &none  &none                    &none  &none   &none  &none  &none        &none  &none  &to 1  &none
+       &none  &none                    &none  &none   &none  &none  &mo_to 12 1  &none  &none  &none
             >;
         };
 
         cmd_win_ha {
             bindings = <
 &to 1  &none   &none  &none  &none  &none  &none  &none        &none  &none  &none  &none
-&none  &to 11  &none  &none  &none  &none  &none  &none        &none  &none  &none  &none
+&none  &to 10  &none  &none  &none  &none  &none  &none        &none  &none  &none  &none
 &none  &none   &none  &none  &none  &none  &none  &none        &none  &none  &to 1  &none
-       &none   &none  &none  &none  &none  &none  &mo_to 13 1  &none  &none  &none
+       &none   &none  &none  &none  &none  &none  &mo_to 12 1  &none  &none  &none
             >;
         };
 
@@ -297,7 +288,7 @@
 &to 1  &kp LS(N1)  &kp LS(N2)  &kp LS(N3)  &kp LS(N4)  &kp LS(N5)  &kp EQUAL  &kp LS(SEMICOLON)  &kp MINUS          &kp LS(SINGLE_QUOTE)  &kp SLASH  &none
 &none  &kp N1      &kp N2      &kp N3      &kp N4      &kp N5      &kp N6     &kp N7             &kp N8             &kp N9                &kp N0     &none
 &none  &none       &none       &none       &none       &none       &none      &none              &kp RIGHT_BRACKET  &kp BACKSLASH         &to 1      &none
-       &none       &none       &none       &none       &none       &none      &mo_to 13 1        &none              &none                 &none
+       &none       &none       &none       &none       &none       &none      &mo_to 12 1        &none              &none                 &none
             >;
         };
 
@@ -306,7 +297,7 @@
 &to 1  &heading1  &heading2  &heading3  &heading4  &heading5  &none  &none        &none  &none  &none  &none
 &none  &none      &none      &none      &none      &none      &none  &none        &none  &none  &none  &none
 &none  &none      &none      &none      &none      &none      &none  &none        &none  &none  &to 1  &none
-       &none      &none      &none      &none      &none      &none  &mo_to 13 1  &none  &none  &none
+       &none      &none      &none      &none      &none      &none  &mo_to 12 1  &none  &none  &none
             >;
         };
 
@@ -328,12 +319,21 @@
             >;
         };
 
+        pc_win {
+            bindings = <
+&kp ESCAPE        &kp Q     &kp W  &kp E  &kp R             &kp T      &kp Y      &kp U           &kp I      &kp O       &kp P          &kp LEFT_BRACKET
+&kp LEFT_CONTROL  &kp A     &kp S  &kp D  &kp F             &kp G      &kp H      &kp J           &kp K      &kp L       &kp SEMICOLON  &kp SINGLE_QUOTE
+&kp LEFT_SHIFT    &kp Z     &kp X  &kp C  &kp V             &kp B      &kp N      &kp M           &kp COMMA  &kp PERIOD  &kp SLASH      &kp RSHFT
+                  &kp LGUI  &none  &none  &kp INT_MUHENKAN  &kp SPACE  &kp SPACE  &kp INT_HENKAN  &none      &none       &lt 17 MINUS
+            >;
+        };
+
         pc_mac {
             bindings = <
-&kp ESCAPE  &kp Q  &kp W  &kp E  &kp R  &kp T  &kp Y  &kp U  &kp I  &kp O  &kp P  &kp LEFT_BRACKET
-&kp TAB  &kp A  &kp S  &kp D  &kp F  &kp G  &kp H  &kp J  &kp K  &kp L  &kp SEMICOLON  &kp SINGLE_QUOTE
-&kp LEFT_SHIFT  &kp Z  &kp X  &kp C  &kp V  &kp B  &kp N  &kp M  &kp COMMA  &kp PERIOD  &kp SLASH  &kp RSHFT
-        &kp LGUI  &kp LALT  &kp LCTRL  &kp LANGUAGE_2  &kp SPACE  &kp SPACE  &kp LANGUAGE_1  &kp BACKSPACE  &kp ENTER  &lt 17 MINUS
+&kp ESCAPE      &kp Q     &kp W  &kp E  &kp R           &kp T      &kp Y      &kp U           &kp I      &kp O       &kp P          &kp LEFT_BRACKET
+&kp LCTRL       &kp A     &kp S  &kp D  &kp F           &kp G      &kp H      &kp J           &kp K      &kp L       &kp SEMICOLON  &kp SINGLE_QUOTE
+&kp LEFT_SHIFT  &kp Z     &kp X  &kp C  &kp V           &kp B      &kp N      &kp M           &kp COMMA  &kp PERIOD  &kp SLASH      &kp RSHFT
+                &kp LGUI  &none  &none  &kp LANGUAGE_2  &kp SPACE  &kp SPACE  &kp LANGUAGE_1  &none      &none       &lt 17 MINUS
             >;
         };
 
@@ -348,9 +348,9 @@
 
         Bluetooth {
             bindings = <
-&studio_unlock  &trans  &to 5  &trans  &trans  &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &trans
-&trans  &to 0  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans  &bootloader  &to 15  &trans  &trans  &trans  &bt BT_CLR
+&studio_unlock  &trans        &to 15        &trans        &trans  &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &trans
+&trans          &to 0         &trans        &trans        &trans  &trans  &trans        &trans        &trans        &trans        &trans          &trans
+&trans          &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans  &bootloader   &to 16        &trans        &trans        &trans          &bt BT_CLR
                 &trans        &trans        &trans        &trans  &trans  &trans        &trans        &trans        &trans        &bt BT_CLR_ALL
             >;
         };
